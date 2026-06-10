@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Desert Grill Tandoori</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#170407;--s1:#220609;--s2:#2e080d;--maroon:#6b0f1a;--maroon2:#8c1422;--gold:#c9973a;--gold2:#e8b94a;--cream:#f5e6d0;--dim:#9a7055;--border:#451018;--green:#177a3c;--green2:#1e9e4e}
+body{background:var(--bg);font-family:Nunito,sans-serif;color:var(--cream);min-height:100vh}
+.app{max-width:440px;margin:0 auto;min-height:100vh;position:relative}
+.hero{background:linear-gradient(160deg,#220407 0%,#500d17 50%,#220407 100%);padding:22px 18px 18px;text-align:center;position:relative;overflow:hidden;border-bottom:2px solid var(--border)}
+.hero::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.logo-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:8px}
+.logo-svg{filter:drop-shadow(0 3px 14px rgba(201,151,58,.45))}
+.hero-name{font-family:Cinzel,serif;font-size:22px;font-weight:900;color:var(--gold2);line-height:1.2;text-align:left}
+.hero-sub{font-family:Cinzel,serif;font-size:10px;color:var(--gold);letter-spacing:3px;text-align:left;margin-top:3px}
+.hero-div{width:130px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:10px auto}
+.hero-addr{font-size:11px;color:var(--dim);margin-bottom:10px}
+.hero-pills{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.pill{padding:4px 11px;border-radius:20px;font-size:11px;font-weight:700;background:rgba(201,151,58,.1);border:1px solid rgba(201,151,58,.22);color:var(--gold)}
+.wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;border:none;border-radius:30px;padding:10px 24px;font-size:13px;font-weight:800;font-family:Nunito,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 4px 18px rgba(23,122,60,.45)}
+.ot-bar{background:var(--s1);padding:12px 16px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;box-shadow:0 2px 14px rgba(0,0,0,.5)}
+.ot-label{font-size:11px;color:var(--dim);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.ot-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ot-btn{border:1.5px solid var(--border);background:none;color:var(--dim);padding:10px 6px;border-radius:11px;font-family:Nunito,sans-serif;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.ot-btn.active{background:var(--maroon2);border-color:var(--gold);color:var(--cream)}
+.d-form{background:var(--s2);margin:10px 12px 0;border:1px solid var(--border);border-radius:14px;padding:14px;display:none}
+.d-form.show{display:block}
+.d-title{font-size:13px;font-weight:800;color:var(--gold);margin-bottom:11px}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:11px;color:var(--dim);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.field input,.field textarea{width:100%;background:var(--s1);border:1.5px solid var(--border);border-radius:9px;padding:10px 13px;color:var(--cream);font-family:Nunito,sans-serif;font-size:13px;outline:none;resize:none}
+.field input:focus,.field textarea:focus{border-color:var(--gold)}
+.cat-scroll{background:var(--s1);overflow-x:auto;scrollbar-width:none;padding:10px 0;border-bottom:1px solid var(--border)}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-list{display:flex;gap:6px;padding:0 14px;width:max-content}
+.cat-btn{background:none;border:1px solid var(--border);color:var(--dim);padding:6px 14px;border-radius:18px;font-family:Nunito,sans-serif;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cat-btn.active{background:var(--maroon);border-color:var(--gold);color:var(--cream)}
+.menu-body{padding:12px 12px 100px}
+.cat-heading{font-family:Cinzel,serif;font-size:15px;color:var(--gold2);padding:10px 4px 9px;margin-bottom:10px;border-bottom:1px solid var(--border)}
+.item-card{background:var(--s1);border:1px solid var(--border);border-radius:13px;padding:12px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.item-em{font-size:27px;width:48px;height:48px;background:var(--s2);border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)}
+.item-info{flex:1;min-width:0}
+.item-name{font-size:14px;font-weight:700;color:var(--cream);line-height:1.3}
+.item-half{font-size:11px;color:var(--dim);margin-top:2px;font-weight:600}
+.item-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:7px}
+.item-price{font-family:Cinzel,serif;font-size:14px;color:var(--gold);font-weight:700}
+.add-btn{background:var(--maroon);border:1px solid rgba(201,151,58,.5);color:var(--gold);width:30px;height:30px;border-radius:8px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.qty-ctrl{display:flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:2px 5px}
+.q-btn{background:none;border:none;color:var(--gold);font-size:18px;width:22px;height:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.q-num{font-size:13px;font-weight:800;color:var(--cream);min-width:14px;text-align:center}
+.cart-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:linear-gradient(135deg,var(--maroon),var(--maroon2));padding:13px 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;z-index:100;border-top:1px solid var(--gold);display:none}
+.cart-bar.show{display:flex}
+.cb-left{display:flex;align-items:center;gap:9px}
+.cb-badge{background:var(--gold);color:var(--bg);width:26px;height:26px;border-radius:6px;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.cb-label{font-size:15px;font-weight:800;color:#fff}
+.cb-total{font-family:Cinzel,serif;font-size:17px;font-weight:700;color:var(--gold2)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.cpanel{background:var(--s1);width:100%;max-width:440px;max-height:88vh;border-radius:20px 20px 0 0;overflow:hidden;display:flex;flex-direction:column;border-top:2px solid var(--maroon2)}
+.cp-head{padding:15px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--s2),var(--s1))}
+.cp-title{font-family:Cinzel,serif;font-size:19px;color:var(--gold2)}
+.cp-close{background:var(--s2);border:1px solid var(--border);color:var(--dim);width:30px;height:30px;border-radius:7px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cp-info{padding:9px 16px;background:var(--s2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);font-weight:600}
+.otype-tag{padding:3px 10px;border-radius:12px;font-size:11px;font-weight:800;background:rgba(108,15,26,.5);color:var(--cream);border:1px solid var(--maroon2)}
+.cp-items{overflow-y:auto;flex:1;padding:8px 16px}
+.ci{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.ci-em{font-size:24px;width:34px;text-align:center}
+.ci-info{flex:1}
+.ci-name{font-size:13px;font-weight:700;color:var(--cream)}
+.ci-price{font-size:11px;color:var(--dim);margin-top:2px;font-weight:600}
+.cp-foot{padding:14px 18px;border-top:1px solid var(--border);background:var(--s2)}
+.sum-row{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);padding:3px 0;font-weight:600}
+.sum-row.total{font-size:16px;font-weight:800;color:var(--cream);border-top:1px solid var(--border);margin-top:6px;padding-top:9px}
+.sum-row.total span:last-child{color:var(--gold2);font-family:Cinzel,serif;font-size:19px}
+.order-btn{width:100%;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;border:none;padding:14px;border-radius:12px;font-family:Nunito,sans-serif;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+.success{position:fixed;inset:0;background:linear-gradient(160deg,#170407,#2a080e);z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:13px;text-align:center;padding:40px}
+.success.show{display:flex}
+.s-em{font-size:68px}
+.s-title{font-family:Cinzel,serif;font-size:26px;color:var(--gold2)}
+.s-div{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.s-sub{color:var(--dim);font-size:14px;line-height:1.7;max-width:280px;font-weight:600}
+.s-back{background:var(--maroon2);color:#fff;border:1px solid var(--gold);padding:11px 30px;border-radius:30px;font-family:Nunito,sans-serif;font-size:14px;font-weight:800;cursor:pointer;margin-top:6px}
+.empty{text-align:center;padding:36px 20px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="logo-row">
+    <svg class="logo-svg" width="78" height="78" viewBox="0 0 78 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="39" cy="39" r="37" fill="#3a0008" stroke="#c9973a" stroke-width="2"/>
+      <circle cx="39" cy="39" r="31" fill="none" stroke="#c9973a" stroke-width="0.8" stroke-dasharray="3 2"/>
+      <line x1="22" y1="19" x2="22" y2="57" stroke="#c9973a" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="19" y1="19" x2="19" y2="29" stroke="#c9973a" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="25" y1="19" x2="25" y2="29" stroke="#c9973a" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M19 29 Q22 33 25 29" fill="none" stroke="#c9973a" stroke-width="1.5"/>
+      <line x1="57" y1="19" x2="57" y2="57" stroke="#c9973a" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="54" y1="19" x2="54" y2="29" stroke="#c9973a" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="60" y1="19" x2="60" y2="29" stroke="#c9973a" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M54 29 Q57 33 60 29" fill="none" stroke="#c9973a" stroke-width="1.5"/>
+      <path d="M39 13 C36 18 32 21 33 27 C31 24 31 19 33 16 C28 21 26 28 28 34 C26 31 25 27 27 24 C23 30 24 38 29 42 C26 40 25 36 26 32 C25 37 25 43 30 46 C33 49 36 50 39 50 C42 50 45 49 48 46 C53 43 53 37 52 32 C53 36 52 40 49 42 C54 38 55 30 51 24 C53 27 52 31 50 34 C52 28 50 21 45 16 C47 19 47 24 45 27 C46 21 43 18 39 13Z" fill="#e8901a"/>
+      <path d="M39 19 C37 23 34 25 35 30 C33 27 33 23 35 21 C31 25 30 30 32 34 C31 32 30 29 31 27 C29 31 30 36 34 39 C32 38 31 35 32 33 C31 36 32 40 36 42 C37 43 41 43 42 42 C46 40 47 36 46 33 C47 35 46 38 44 39 C48 36 49 31 47 27 C48 29 47 32 46 34 C48 30 47 25 43 21 C45 23 45 27 43 30 C44 25 42 23 39 19Z" fill="#c0392b"/>
+      <text x="39" y="63" text-anchor="middle" font-family="serif" font-size="6.5" font-weight="bold" fill="#c9973a" letter-spacing="1">DESERT GRILL</text>
+    </svg>
+    <div>
+      <div class="hero-name">Desert Grill</div>
+      <div class="hero-sub">TANDOORI RESTAURANT</div>
+    </div>
+  </div>
+  <div class="hero-div"></div>
+  <div class="hero-addr">&#128205; Circular Rd, Derawari Gate &middot; Bahawalpur</div>
+  <div class="hero-pills">
+    <span class="pill">&#11088; Top Rated</span>
+    <span class="pill">&#128336; 12 PM - 12 AM</span>
+    <span class="pill">&#128667; Free Delivery</span>
+  </div>
+  <a class="wa-btn" href="https://wa.me/923358681010" target="_blank">&#128172; Chat on WhatsApp</a>
+</div>
+
+<!-- ORDER TYPE -->
+<div class="ot-bar">
+  <div class="ot-label">Select Order Type</div>
+  <div class="ot-grid">
+    <button class="ot-btn active" id="btn-takeaway" onclick="setOrderType('takeaway')">&#127939; Takeaway</button>
+    <button class="ot-btn" id="btn-delivery" onclick="setOrderType('delivery')">&#128667; Home Delivery</button>
+  </div>
+</div>
+
+<!-- DELIVERY FORM -->
+<div class="d-form" id="delivery-form">
+  <div class="d-title">&#128203; Delivery Details</div>
+  <div class="field">
+    <label>&#128242; Phone Number</label>
+    <input type="tel" id="cust-phone" placeholder="03xx-xxxxxxx"/>
+  </div>
+  <div class="field">
+    <label>&#128205; Delivery Address</label>
+    <textarea id="cust-address" rows="2" placeholder="Enter your full delivery address..."></textarea>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="cat-scroll"><div class="cat-list" id="cat-list"></div></div>
+
+<!-- MENU -->
+<div class="menu-body">
+  <div class="cat-heading" id="cat-heading"></div>
+  <div id="menu-items"></div>
+</div>
+
+<!-- CART BAR -->
+<div class="cart-bar" id="cart-bar" onclick="openCart()">
+  <div class="cb-left">
+    <div class="cb-badge" id="cart-count">0</div>
+    <span class="cb-label">View Cart</span>
+  </div>
+  <span class="cb-total" id="cart-total-bar">Rs. 0</span>
+</div>
+
+<!-- CART PANEL -->
+<div class="overlay" id="cart-overlay" onclick="closeCartOutside(event)">
+  <div class="cpanel">
+    <div class="cp-head">
+      <span class="cp-title">&#128722; Your Cart</span>
+      <button class="cp-close" onclick="closeCart()">&#10005;</button>
+    </div>
+    <div class="cp-info">
+      <span>Order Type:</span>
+      <span class="otype-tag" id="cart-otype">&#127939; Takeaway</span>
+      <span id="cart-phone-display"></span>
+    </div>
+    <div class="cp-items" id="cart-items-list"></div>
+    <div class="cp-foot">
+      <div class="sum-row"><span>Subtotal</span><span id="sum-subtotal">Rs. 0</span></div>
+      <div class="sum-row" id="delivery-row" style="display:none"><span>Delivery Charge</span><span>Rs. 100</span></div>
+      <div class="sum-row total"><span>Total</span><span id="sum-total">Rs. 0</span></div>
+      <button class="order-btn" onclick="placeOrder()">&#128172; Send Order on WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="success" id="success-screen">
+  <div class="s-em">&#127881;</div>
+  <div class="s-title">Order Sent!</div>
+  <div class="s-div"></div>
+  <div class="s-sub">Your order has been sent to Desert Grill via WhatsApp. We will confirm it shortly. Thank you! &#128591;</div>
+  <button class="s-back" onclick="resetApp()">Back to Menu</button>
+</div>
+
+</div>
+
+<script>
+const MENU = {
+  "Appetizer":[
+    {id:1,name:"Garlic Bread",price:595,half:null,emoji:"&#127838;"},
+    {id:2,name:"Fish Cheese Kabab",price:1595,half:null,emoji:"&#127822;"},
+    {id:3,name:"Fish Crackers",price:550,half:null,emoji:"&#127820;"},
+    {id:4,name:"Basket of Fries",price:595,half:null,emoji:"&#127839;"},
+    {id:5,name:"Spicy Chicken Wings",price:995,half:null,emoji:"&#127831;"},
+    {id:6,name:"Chicken Honey Wings",price:995,half:null,emoji:"&#127831;"}
+  ],
+  "Soups":[
+    {id:7,name:"Individual Soup (Any)",price:499,half:null,emoji:"&#129379;"},
+    {id:8,name:"Chicken Corn Soup",price:1299,half:799,emoji:"&#127807;"},
+    {id:9,name:"Chicken Thai Soup",price:1299,half:799,emoji:"&#127858;"},
+    {id:10,name:"Chicken Hot & Sour Soup",price:1299,half:799,emoji:"&#127798;"},
+    {id:11,name:"Tandoori Special Soup",price:1350,half:850,emoji:"&#9832;"},
+    {id:12,name:"Chicken Vegetable Soup",price:1299,half:799,emoji:"&#129382;"}
+  ],
+  "Steaks":[
+    {id:13,name:"Black Pepper Steak (Fish/Chicken)",price:1999,half:null,emoji:"&#129385;"},
+    {id:14,name:"Mushroom Steak",price:1999,half:null,emoji:"&#127812;"},
+    {id:15,name:"Mexican Steak",price:1999,half:null,emoji:"&#127790;"},
+    {id:16,name:"Jalapeno Steak",price:1999,half:null,emoji:"&#127798;"},
+    {id:17,name:"Garlic Steak",price:1999,half:null,emoji:"&#129476;"}
+  ],
+  "Sea Food":[
+    {id:18,name:"English Style Fried Fish & Chips",price:1890,half:null,emoji:"&#129380;"},
+    {id:19,name:"Fish Chilli Dry",price:1850,half:null,emoji:"&#128032;"},
+    {id:20,name:"Finger Fish",price:1850,half:null,emoji:"&#128031;"},
+    {id:21,name:"Dhaka Fish",price:1850,half:null,emoji:"&#127907;"},
+    {id:22,name:"Fille of Sole",price:1990,half:null,emoji:"&#128032;"}
+  ],
+  "Sandwiches":[
+    {id:23,name:"Grilled Chicken Sandwich",price:995,half:null,emoji:"&#129387;"},
+    {id:24,name:"Club Sandwich",price:995,half:null,emoji:"&#129386;"},
+    {id:25,name:"Grilled Chicken Burger",price:995,half:null,emoji:"&#127828;"},
+    {id:26,name:"Fried Breast Burger",price:995,half:null,emoji:"&#127828;"},
+    {id:27,name:"Chicken Cheese Burger",price:995,half:null,emoji:"&#127828;"},
+    {id:28,name:"Fish Fillets Burger",price:1050,half:null,emoji:"&#127828;"}
+  ],
+  "Special Deals":[
+    {id:29,name:"Chinese Gravy + Rice + Kabab",price:1580,half:null,emoji:"&#127873;"},
+    {id:30,name:"Mutton Qeema + Afgani Rice + Kabab",price:1580,half:null,emoji:"&#127873;"}
+  ],
+  "Chinese":[
+    {id:31,name:"Dhahka Chicken",price:1599,half:null,emoji:"&#127835;"},
+    {id:32,name:"Chicken Shashlik with Rice",price:1599,half:null,emoji:"&#127846;"},
+    {id:33,name:"Black Pepper Chicken",price:1599,half:null,emoji:"&#127831;"},
+    {id:34,name:"Chicken Manchurian",price:1599,half:null,emoji:"&#129412;"},
+    {id:35,name:"Chicken Chilli Dry",price:1599,half:null,emoji:"&#127798;"},
+    {id:36,name:"Chicken Pine Apple Cherry",price:1599,half:null,emoji:"&#127821;"},
+    {id:37,name:"Sweet & Sour Chicken",price:1599,half:null,emoji:"&#127831;"},
+    {id:38,name:"Mangolian Chicken",price:1599,half:null,emoji:"&#127830;"},
+    {id:39,name:"Szechuan Chicken",price:1599,half:null,emoji:"&#127831;"},
+    {id:40,name:"Cashewnut Chicken",price:1750,half:null,emoji:"&#129381;"},
+    {id:41,name:"Almond Chicken",price:1799,half:null,emoji:"&#127807;"},
+    {id:42,name:"Fish Manchurian",price:1810,half:null,emoji:"&#128031;"},
+    {id:43,name:"Chicken Drumsticks",price:1650,half:895,emoji:"&#127831;"},
+    {id:44,name:"Chicken Chowmein",price:1395,half:845,emoji:"&#127836;"},
+    {id:45,name:"Vegetable Chowmein",price:1200,half:745,emoji:"&#129382;"},
+    {id:46,name:"Special Chowmein",price:1400,half:880,emoji:"&#11088;"}
+  ],
+  "Continental":[
+    {id:47,name:"Stuffed Chicken with Garlic Sauce",price:1750,half:null,emoji:"&#127831;"},
+    {id:48,name:"Fettuccine Pasta",price:1390,half:null,emoji:"&#127837;"},
+    {id:49,name:"Alfredo Pasta",price:1390,half:null,emoji:"&#127837;"},
+    {id:50,name:"Chicken Lasagne",price:1400,half:null,emoji:"&#129365;"}
+  ],
+  "Chinese Rice":[
+    {id:51,name:"Special Fried Rice",price:1290,half:800,emoji:"&#127834;"},
+    {id:52,name:"Chicken Fried Rice",price:1150,half:750,emoji:"&#127834;"},
+    {id:53,name:"Chicken Masala Rice",price:1150,half:750,emoji:"&#127834;"},
+    {id:54,name:"Egg Fried Rice",price:1050,half:650,emoji:"&#129370;"},
+    {id:55,name:"Vegetable Fried Rice",price:990,half:650,emoji:"&#129367;"}
+  ],
+  "Pizza":[
+    {id:56,name:"Cheese Delight Pizza",price:895,half:null,emoji:"&#129472;"},
+    {id:57,name:"Chicken Fajita Pizza",price:895,half:null,emoji:"&#127829;"},
+    {id:58,name:"Chicken Kabab Pizza",price:895,half:null,emoji:"&#127829;"},
+    {id:59,name:"Chicken Tikka Pizza",price:895,half:null,emoji:"&#127829;"},
+    {id:60,name:"Tandoori Special Pizza",price:895,half:null,emoji:"&#9832;"},
+    {id:61,name:"Chicken Nawabi Pizza",price:900,half:null,emoji:"&#128081;"},
+    {id:62,name:"Chicken Malai Pizza",price:900,half:null,emoji:"&#127829;"}
+  ],
+  "Pakistani":[
+    {id:63,name:"Desi Murgh Karahi",price:3650,half:null,emoji:"&#129365;"},
+    {id:64,name:"Chicken Karahi",price:1999,half:1199,emoji:"&#127835;"},
+    {id:65,name:"Chicken White Karahi",price:2099,half:1299,emoji:"&#127831;"},
+    {id:66,name:"Mutton Karahi",price:3999,half:2350,emoji:"&#128017;"},
+    {id:67,name:"Mutton White Karahi",price:4050,half:2370,emoji:"&#128017;"},
+    {id:68,name:"Makhni Handi",price:1599,half:null,emoji:"&#129472;"},
+    {id:69,name:"Murgh Handi Laziz",price:1550,half:null,emoji:"&#127858;"},
+    {id:70,name:"Chicken Achari Handi",price:1550,half:null,emoji:"&#127798;"},
+    {id:71,name:"Murgh Hari Mirch",price:1550,half:null,emoji:"&#127807;"},
+    {id:72,name:"Chicken Jalfarazi",price:1520,half:null,emoji:"&#129363;"},
+    {id:73,name:"Chicken Kabab Masala",price:1620,half:null,emoji:"&#127846;"},
+    {id:74,name:"Mutton Chops Masala",price:2350,half:null,emoji:"&#129385;"},
+    {id:75,name:"Tawa Mutton Qeema",price:2350,half:null,emoji:"&#129364;"},
+    {id:76,name:"Brain Masala",price:1650,half:null,emoji:"&#129504;"},
+    {id:77,name:"Chicken Biryani",price:1350,half:null,emoji:"&#127834;"},
+    {id:78,name:"Mutton Afghani Pulao",price:1650,half:null,emoji:"&#129830;"},
+    {id:79,name:"Chicken Afghani Pulao",price:1345,half:null,emoji:"&#127831;"},
+    {id:80,name:"Shahi Daal",price:800,half:null,emoji:"&#129386;"},
+    {id:81,name:"Mix Vegetable",price:770,half:null,emoji:"&#129382;"},
+    {id:82,name:"Chicken Ginger Handi",price:1595,half:null,emoji:"&#127858;"}
+  ],
+  "Afghani":[
+    {id:83,name:"Shinwari Mutton Karahi",price:4050,half:2450,emoji:"&#128017;"},
+    {id:84,name:"Namkeen Gosht (Mutton)",price:4050,half:null,emoji:"&#128017;"},
+    {id:85,name:"Shinwari Chicken Karahi",price:1990,half:1280,emoji:"&#127831;"},
+    {id:86,name:"Afghani Mutton Kabab",price:1750,half:null,emoji:"&#127846;"},
+    {id:87,name:"Chicken Afghani Kabab",price:1150,half:null,emoji:"&#128293;"}
+  ],
+  "BBQ":[
+    {id:88,name:"Mix Platter (2 Person)",price:3500,half:null,emoji:"&#127869;"},
+    {id:89,name:"Mix Platter (4 Person)",price:6500,half:null,emoji:"&#127869;"},
+    {id:90,name:"Chicken Tikka Boti",price:1150,half:null,emoji:"&#128293;"},
+    {id:91,name:"Chicken Malai Boti",price:1250,half:null,emoji:"&#127831;"},
+    {id:92,name:"Kastoori Boti",price:1250,half:null,emoji:"&#11088;"},
+    {id:93,name:"Chicken Hariyali Boti",price:1295,half:null,emoji:"&#127807;"},
+    {id:94,name:"Chicken Cheese Boti",price:1295,half:null,emoji:"&#129472;"},
+    {id:95,name:"Beef Behari Boti",price:1440,half:null,emoji:"&#129385;"},
+    {id:96,name:"Gola Kabab",price:1180,half:null,emoji:"&#127846;"},
+    {id:97,name:"Beef Seekh Kabab",price:1350,half:null,emoji:"&#127847;"},
+    {id:98,name:"Chicken Seekh Kabab",price:1049,half:null,emoji:"&#127847;"},
+    {id:99,name:"Chicken Reshmi Kabab",price:1049,half:null,emoji:"&#127847;"},
+    {id:100,name:"Special Chicken Kabab",price:1295,half:null,emoji:"&#128081;"},
+    {id:101,name:"Turkish Kabab",price:1295,half:null,emoji:"&#127847;"},
+    {id:102,name:"Mutton Seekh Kabab",price:1699,half:null,emoji:"&#128017;"},
+    {id:103,name:"Kalmi Tikka",price:1595,half:null,emoji:"&#127831;"},
+    {id:104,name:"Fish Tikka",price:1980,half:null,emoji:"&#128031;"},
+    {id:105,name:"Chicken Tikka Piece",price:550,half:null,emoji:"&#127831;"},
+    {id:106,name:"BBQ Grill Baair",price:1590,half:null,emoji:"&#127807;"},
+    {id:107,name:"Beef Chomps",price:2200,half:null,emoji:"&#129385;"},
+    {id:108,name:"BBQ Mutton Leg",price:3850,half:null,emoji:"&#129461;"},
+    {id:109,name:"Special Mutton Leg with Rice & Egg",price:4500,half:null,emoji:"&#128081;"}
+  ],
+  "Salads":[
+    {id:110,name:"Fruit Cocktail Salad",price:790,half:null,emoji:"&#127827;"},
+    {id:111,name:"Russian Salad",price:790,half:null,emoji:"&#129367;"},
+    {id:112,name:"Fresh Kachumar Salad",price:270,half:null,emoji:"&#129362;"},
+    {id:113,name:"Hara Bhara Salad",price:270,half:null,emoji:"&#129382;"},
+    {id:114,name:"Fresh Mint / Zeera Raita",price:250,half:null,emoji:"&#127807;"},
+    {id:115,name:"Chicken Pineapple Salad",price:790,half:null,emoji:"&#127821;"}
+  ],
+  "Tandoor":[
+    {id:116,name:"Special Naan",price:590,half:null,emoji:"&#129394;"},
+    {id:117,name:"Chicken Cheese Naan",price:850,half:null,emoji:"&#129472;"},
+    {id:118,name:"Roghni Naan",price:160,half:null,emoji:"&#129394;"},
+    {id:119,name:"Garlic Naan",price:180,half:null,emoji:"&#129476;"},
+    {id:120,name:"Kalwanji Naan",price:160,half:null,emoji:"&#127807;"},
+    {id:121,name:"Cheese Naan",price:720,half:null,emoji:"&#129472;"},
+    {id:122,name:"Afghani Naan",price:260,half:null,emoji:"&#129394;"},
+    {id:123,name:"Tandoori Paratha",price:170,half:null,emoji:"&#129388;"},
+    {id:124,name:"Roti Per Head",price:160,half:null,emoji:"&#127806;"},
+    {id:125,name:"Khameeri Roti",price:95,half:null,emoji:"&#127838;"}
+  ],
+  "Desserts":[
+    {id:126,name:"Gajjar Halwa (Seasonal)",price:360,half:null,emoji:"&#129365;"},
+    {id:127,name:"Kheer",price:350,half:null,emoji:"&#129366;"},
+    {id:128,name:"Ice Cream",price:470,half:null,emoji:"&#127846;"},
+    {id:129,name:"Brownie with Ice Cream",price:745,half:null,emoji:"&#127851;"},
+    {id:130,name:"Gulab Jaman",price:280,half:null,emoji:"&#127852;"},
+    {id:131,name:"Chocolate Molten Lava",price:750,half:null,emoji:"&#127755;"}
+  ],
+  "Beverages":[
+    {id:132,name:"Soft Drink (Regular)",price:130,half:null,emoji:"&#129380;"},
+    {id:133,name:"Slim Tin",price:170,half:null,emoji:"&#127853;"},
+    {id:134,name:"Diet Tin",price:180,half:null,emoji:"&#127853;"},
+    {id:135,name:"Fresh Lime",price:230,half:null,emoji:"&#127819;"},
+    {id:136,name:"Fresh Lime (Diet)",price:250,half:null,emoji:"&#127819;"},
+    {id:137,name:"Lemonade",price:310,half:null,emoji:"&#127817;"},
+    {id:138,name:"Spanish Margarita",price:399,half:null,emoji:"&#127864;"},
+    {id:139,name:"Mineral Water Large",price:165,half:null,emoji:"&#128167;"},
+    {id:140,name:"Mineral Water Small",price:95,half:null,emoji:"&#128167;"},
+    {id:141,name:"Karak Tea",price:270,half:null,emoji:"&#9749;"},
+    {id:142,name:"Cardamom Tea",price:300,half:null,emoji:"&#9749;"},
+    {id:143,name:"Green Tea",price:220,half:null,emoji:"&#127861;"}
+  ]
+};
+
+const CATS = Object.keys(MENU);
+let cart = {};
+let orderType = "takeaway";
+let activeCat = CATS[0];
+
+function init() {
+  renderCats();
+  renderMenu();
+}
+
+function renderCats() {
+  const el = document.getElementById("cat-list");
+  el.innerHTML = CATS.map(c =>
+    `<button class="cat-btn${c===activeCat?" active":""}" onclick="setCat('${c}')">${c}</button>`
+  ).join("");
+}
+
+function setCat(c) {
+  activeCat = c;
+  renderCats();
+  renderMenu();
+}
+
+function renderMenu() {
+  document.getElementById("cat-heading").textContent = activeCat;
+  const items = MENU[activeCat] || [];
+  document.getElementById("menu-items").innerHTML = items.map(item => {
+    const q = cart[item.id] || 0;
+    const qtyHtml = q === 0
+      ? `<button class="add-btn" onclick="addItem(${item.id})">+</button>`
+      : `<div class="qty-ctrl">
+           <button class="q-btn" onclick="remItem(${item.id})">&#8722;</button>
+           <span class="q-num">${q}</span>
+           <button class="q-btn" onclick="addItem(${item.id})">+</button>
+         </div>`;
+    return `<div class="item-card">
+      <div class="item-em">${item.emoji}</div>
+      <div class="item-info">
+        <div class="item-name">${item.name}</div>
+        ${item.half ? `<div class="item-half">Half: Rs. ${item.half}</div>` : ""}
+        <div class="item-bottom">
+          <span class="item-price">Rs. ${item.price}</span>
+          ${qtyHtml}
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function addItem(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  updateCart();
+  renderMenu();
+}
+
+function remItem(id) {
+  if (cart[id] > 1) cart[id]--;
+  else delete cart[id];
+  updateCart();
+  renderMenu();
+}
+
+function updateCart() {
+  const totalQty = Object.values(cart).reduce((a,b)=>a+b,0);
+  const allItems = Object.values(MENU).flat();
+  const subtotal = allItems.filter(i=>cart[i.id]).reduce((s,i)=>s+i.price*(cart[i.id]||0),0);
+  const delivFee = orderType==="delivery" ? 100 : 0;
+  const total = subtotal + delivFee;
+  const bar = document.getElementById("cart-bar");
+  if (totalQty > 0) { bar.classList.add("show"); }
+  else { bar.classList.remove("show"); }
+  document.getElementById("cart-count").textContent = totalQty;
+  document.getElementById("cart-total-bar").textContent = "Rs. " + total;
+}
+
+function setOrderType(type) {
+  orderType = type;
+  document.getElementById("btn-takeaway").classList.toggle("active", type==="takeaway");
+  document.getElementById("btn-delivery").classList.toggle("active", type==="delivery");
+  document.getElementById("delivery-form").classList.toggle("show", type==="delivery");
+  document.getElementById("delivery-row").style.display = type==="delivery" ? "flex" : "none";
+  document.getElementById("cart-otype").innerHTML = type==="takeaway" ? "&#127939; Takeaway" : "&#128667; Home Delivery";
+  updateCart();
+}
+
+function openCart() {
+  const allItems = Object.values(MENU).flat();
+  const cartItems = allItems.filter(i=>cart[i.id]);
+  const subtotal = cartItems.reduce((s,i)=>s+i.price*cart[i.id],0);
+  const delivFee = orderType==="delivery" ? 100 : 0;
+  const total = subtotal + delivFee;
+  document.getElementById("sum-subtotal").textContent = "Rs. " + subtotal;
+  document.getElementById("sum-total").textContent = "Rs. " + total;
+  const phone = document.getElementById("cust-phone").value;
+  document.getElementById("cart-phone-display").textContent = phone ? "&#128242; " + phone : "";
+  if (cartItems.length === 0) {
+    document.getElementById("cart-items-list").innerHTML = '<div class="empty">&#128722; Your cart is empty</div>';
+  } else {
+    document.getElementById("cart-items-list").innerHTML = cartItems.map(item => {
+      return `<div class="ci">
+        <div class="ci-em">${item.emoji}</div>
+        <div class="ci-info">
+          <div class="ci-name">${item.name}</div>
+          <div class="ci-price">Rs. ${item.price} x ${cart[item.id]}</div>
+        </div>
+        <div class="qty-ctrl">
+          <button class="q-btn" onclick="remItem(${item.id});openCart()">&#8722;</button>
+          <span class="q-num">${cart[item.id]}</span>
+          <button class="q-btn" onclick="addItem(${item.id});openCart()">+</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  document.getElementById("cart-overlay").classList.add("show");
+}
+
+function closeCart() {
+  document.getElementById("cart-overlay").classList.remove("show");
+}
+
+function closeCartOutside(e) {
+  if (e.target === document.getElementById("cart-overlay")) closeCart();
+}
+
+function placeOrder() {
+  const phone = document.getElementById("cust-phone").value;
+  const address = document.getElementById("cust-address").value;
+  if (orderType==="delivery" && (!phone.trim() || !address.trim())) {
+    alert("Please enter your phone number and delivery address.");
+    return;
+  }
+  const allItems = Object.values(MENU).flat();
+  const cartItems = allItems.filter(i=>cart[i.id]);
+  const subtotal = cartItems.reduce((s,i)=>s+i.price*cart[i.id],0);
+  const delivFee = orderType==="delivery" ? 100 : 0;
+  const total = subtotal + delivFee;
+  let msg = "Desert Grill Tandoori - NEW ORDER\n";
+  msg += "Order Type: " + (orderType==="takeaway"?"Takeaway":"Home Delivery") + "\n\n";
+  msg += "Items:\n";
+  cartItems.forEach(i => { msg += i.name + " x" + cart[i.id] + " = Rs." + (i.price*cart[i.id]) + "\n"; });
+  msg += "\nSubtotal: Rs." + subtotal;
+  if (orderType==="delivery") {
+    msg += "\nDelivery: Rs." + delivFee;
+    msg += "\nPhone: " + phone;
+    msg += "\nAddress: " + address;
+  }
+  msg += "\nTotal: Rs." + total;
+  window.open("https://wa.me/923358681010?text=" + encodeURIComponent(msg), "_blank");
+  closeCart();
+  document.getElementById("success-screen").classList.add("show");
+  cart = {};
+  updateCart();
+}
+
+function resetApp() {
+  document.getElementById("success-screen").classList.remove("show");
+  renderMenu();
+}
+
+init();
+</script>
+</body>
+</html>
